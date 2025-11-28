@@ -1,0 +1,34 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // [1] CONFIG สำหรับรันและดีบัก Python (Flask)
+            "name": "Python: Flask Server",
+            "type": "python",
+            "request": "launch",
+            "module": "flask",
+            "env": {
+                "FLASK_APP": "app.py", // ชื่อไฟล์หลักของ Flask
+                "FLASK_ENV": "development",
+                "FLASK_DEBUG": "1"
+            },
+            "args": [
+                "run",
+                "--no-debugger",
+                "--no-reloader"
+            ],
+            "jinja": true,
+            "justMyCode": true,
+            "preLaunchTask": "echo Running Flask Server" // สามารถเพิ่ม Task ก่อนรันได้ถ้าต้องการ
+        },
+        {
+            // [2] CONFIG สำหรับเปิด Chrome ไปยังหน้าเว็บ
+            "name": "Launch Chrome to App",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:5000/", // ต้องเป็นพอร์ต 5000 ตามที่ Flask รัน
+            "webRoot": "${workspaceFolder}",
+            "preLaunchTask": "echo Opening Browser"
+        }
+    ]
+}
